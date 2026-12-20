@@ -1,10 +1,10 @@
 # shared-checks
 
-ohakutsu のリポジトリで共通に使うチェックを、[reusable workflow](https://docs.github.com/en/actions/sharing-automations/reusing-workflows) として管理するリポジトリです。
+ohakutsu のリポジトリで共通に使うチェックを、[reusable workflow](https://docs.github.com/en/actions/sharing-automations/reusing-workflows) として管理するリポジトリ。
 
 ## Workflows
 
-[`reusable-shared-checks.yml`](.github/workflows/reusable-shared-checks.yml) に、共通のチェックをジョブとしてまとめています。チェックを足すときはこのファイルにジョブを追加するので、呼び出す側の workflow は変えずに済みます。
+[`reusable-shared-checks.yml`](.github/workflows/reusable-shared-checks.yml) に、共通のチェックをジョブとしてまとめている。チェックを足すときはこのファイルにジョブを追加するので、呼び出す側の workflow は変えずに済む。
 
 | ジョブ | チェック内容 |
 | --- | --- |
@@ -12,7 +12,7 @@ ohakutsu のリポジトリで共通に使うチェックを、[reusable workflo
 
 ## 使い方
 
-呼び出す側のリポジトリに、次のような workflow を置きます。`@` の後ろは、このリポジトリのコミット SHA で固定してください。新しいチェックを取り込むには、この SHA を更新します（Renovate が自動で更新 PR を作ります）。
+呼び出す側のリポジトリに、次のような workflow を置く。`@` の後ろは、このリポジトリのコミット SHA で固定する。新しいチェックを取り込むには、この SHA を更新する（Renovate が自動で更新 PR を作る）。
 
 ```yaml
 name: Shared checks
