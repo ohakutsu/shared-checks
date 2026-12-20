@@ -1,0 +1,9 @@
+[tools]
+conftest = "0.71.1"
+regal = "0.42.0"
+
+[tasks.test]
+run = 'conftest verify --policy conftest/policy'
+
+[tasks.lint]
+run = 'regal lint conftest/policy'
