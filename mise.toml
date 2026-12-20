@@ -1,6 +1,7 @@
 [tools]
 actionlint = "1.7.12"
 conftest = "0.71.1"
+pinact = "5.0.2"
 regal = "0.42.0"
 shellcheck = "0.12.0"
 
