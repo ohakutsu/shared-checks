@@ -9,6 +9,7 @@ ohakutsu のリポジトリで共通に使うチェックを、[reusable workflo
 | ジョブ | チェック内容 |
 | --- | --- |
 | `actionlint` | [actionlint](https://github.com/rhysd/actionlint) で GitHub Actions の workflow ファイルを検査する |
+| `conftest` | [conftest](https://www.conftest.dev/) で `.github/` 配下のファイルを [`conftest/policy/`](conftest/policy) のポリシーで検査する |
 
 ## 使い方
 
@@ -22,4 +23,12 @@ name: Shared checks
 jobs:
   shared-checks:
     uses: ohakutsu/shared-checks/.github/workflows/reusable-shared-checks.yml@<commit-sha> # main
+```
+
+`conftest` の `paths` ポリシー（`on.<event>.paths` に workflow ファイル自身を含めるか）から外したい workflow は、`.conftest/data.yaml` に書く。
+
+```yaml
+ignore:
+  paths:
+    - release.yml
 ```

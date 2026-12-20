@@ -1,0 +1,14 @@
+rules:
+  imports:
+    unresolved-reference:
+      # conftest は検査対象ファイルの情報を data.conftest に実行時注入するため、静的には解決できない
+      except-paths:
+        - data.conftest.**
+        # 検査対象リポジトリの .conftest/data.yaml から --data で実行時注入するため、静的には解決できない
+        - data.ignore.**
+  testing:
+    test-outside-test-package:
+      # conftest はポリシーと同じパッケージにテストを置く
+      ignore:
+        files:
+          - "**/*_test.rego"
