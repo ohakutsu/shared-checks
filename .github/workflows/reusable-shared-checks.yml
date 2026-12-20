@@ -60,3 +60,24 @@ jobs:
             set -- --data .conftest/data.yaml
           fi
           conftest test --all-namespaces --policy .shared-checks/conftest/policy "$@" .github
+
+  pinact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .shared-checks
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          working_directory: .shared-checks
+          install_args: pinact
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pinact run --check --verify-comment
