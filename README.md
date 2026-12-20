@@ -23,5 +23,3 @@ jobs:
   shared-checks:
     uses: ohakutsu/reusable-workflows/.github/workflows/reusable-shared-checks.yml@<commit-sha> # main
 ```
-
-このリポジトリは private なので、Settings → Actions → General → Access で「Accessible from repositories owned by the user」を選ぶと、ほかのリポジトリから呼び出せます。
