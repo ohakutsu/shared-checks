@@ -1,0 +1,30 @@
+name: reusable-shared-checks
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# Why not ${{ github.workflow }}-${{ github.ref }}: 呼び出し側と同じ group になり、互いに待ち合って止まる
+concurrency:
+  group: ${{ github.workflow }}-reusable-shared-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  actionlint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+        env:
+          SHELLCHECK_OPTS: --enable=require-double-brackets,require-variable-braces,avoid-nullary-conditions,deprecate-which
+        with:
+          args: -format "{{range $err := .}}::error file={{$err.Filepath}},line={{$err.Line}},col={{$err.Column}}::{{$err.Message}}\n{{end}}"
