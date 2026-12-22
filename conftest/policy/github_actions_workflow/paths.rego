@@ -12,7 +12,7 @@ deny_paths contains msg if {
 	paths := object.get(trigger, "paths", null)
 	is_array(paths)
 	not glob_match_any(paths, workflow_path)
-	msg := sprintf("on.%s.paths に %s を含めてください", [event, workflow_path])
+	msg := $"on.{event}.paths に {workflow_path} を含めてください"
 }
 
 glob_match_any(patterns, path) if {
