@@ -1,6 +1,6 @@
 [tools]
 conftest = "0.71.1"
-regal = "0.42.0"
+regal = "2.2.3"
 zizmor = "1.33.1"
 
 [tasks.test]
