@@ -6,5 +6,5 @@ deny_timeout_minutes contains msg if {
 	some name, job in input.jobs
 	not job.uses
 	not job["timeout-minutes"]
-	msg := sprintf("jobs.%s.timeout-minutes を設定してください（値がわからないときは 5 を設定してください）", [name])
+	msg := $"jobs.{name}.timeout-minutes を設定してください（値がわからないときは 5 を設定してください）"
 }
