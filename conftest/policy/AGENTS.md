@@ -8,7 +8,7 @@
 
 ## ルール
 
-- ルール名は `deny_` プレフィックスにする（例: `deny_permissions`）
+- ルール名は `deny_` プレフィックスにする（例: `deny_concurrency`）
 - 検査対象の絞り込みはポリシー側で行う
   - conftest が `data.conftest.file.dir` / `data.conftest.file.name` に絶対パスで渡す
 
