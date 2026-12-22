@@ -4,12 +4,13 @@ ohakutsu のリポジトリで共通に使うチェックを、[reusable workflo
 
 ## Workflows
 
-[`reusable-shared-checks.yml`](.github/workflows/reusable-shared-checks.yml) に、共通のチェックをジョブとしてまとめている。チェックを足すときはこのファイルにジョブを追加するので、呼び出す側の workflow は変えずに済む。
+[`reusable-shared-checks.yml`](.github/workflows/reusable-shared-checks.yml) に、共通のチェックをジョブとしてまとめている。チェックが増えたり入れ替わったりしても、呼び出す側の workflow と ruleset は変えずに済む。
 
 | ジョブ | チェック内容 |
 | --- | --- |
 | `conftest` | [conftest](https://www.conftest.dev/) で `.github/` 配下のファイルを [`conftest/policy/`](conftest/policy) のポリシーで検査する |
 | `zizmor` | [zizmor](https://docs.zizmor.sh/) で GitHub Actions の workflow・action と Dependabot の設定のセキュリティ上の問題を検査する（persona は `pedantic`） |
+| `all-checks-passed` | 上のジョブがすべて成功したかを検査する |
 
 ## 使い方
 
@@ -24,6 +25,8 @@ jobs:
   shared-checks:
     uses: ohakutsu/shared-checks/.github/workflows/reusable-shared-checks.yml@<commit-sha> # main
 ```
+
+ruleset の required status checks には、共通のチェックとして `shared-checks / all-checks-passed` だけを指定する（`shared-checks` は呼び出す側のジョブ名）。
 
 `conftest` の `paths` ポリシー（`on.<event>.paths` に workflow ファイル自身を含めるか）から外したい workflow は、`.conftest/data.yaml` に書く。
 
