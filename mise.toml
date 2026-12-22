@@ -1,6 +1,5 @@
 [tools]
 conftest = "0.71.1"
-pinact = "5.0.2"
 regal = "0.42.0"
 zizmor = "1.33.1"
 
