@@ -8,9 +8,9 @@ ohakutsu のリポジトリで共通に使うチェックを、[reusable workflo
 
 | ジョブ | チェック内容 |
 | --- | --- |
-| `actionlint` | [actionlint](https://github.com/rhysd/actionlint) で GitHub Actions の workflow ファイルを検査する |
 | `conftest` | [conftest](https://www.conftest.dev/) で `.github/` 配下のファイルを [`conftest/policy/`](conftest/policy) のポリシーで検査する |
 | `pinact` | [pinact](https://github.com/suzuki-shunsuke/pinact) で action と reusable workflow がコミット SHA で固定され、バージョンのコメントが SHA と合っているかを検査する |
+| `zizmor` | [zizmor](https://docs.zizmor.sh/) で GitHub Actions の workflow・action と Dependabot の設定のセキュリティ上の問題を検査する（persona は `pedantic`） |
 
 ## 使い方
 

@@ -17,4 +17,4 @@ defaults:
 
 jobs:
   shared-checks:
-    uses: ./.github/workflows/reusable-shared-checks.yml
+    uses: $/.github/workflows/reusable-shared-checks.yml

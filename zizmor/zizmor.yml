@@ -1,0 +1,6 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # Why not hash-pin: zizmor は 40 桁の SHA しか認識せず、SHA-256 形式のこのリポジトリの 64 桁の SHA を未固定と判定する
+        ohakutsu/shared-checks/*: ref-pin
