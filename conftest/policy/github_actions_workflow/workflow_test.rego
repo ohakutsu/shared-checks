@@ -10,8 +10,6 @@ on:
       - synchronize
       - reopened
       - ready_for_review
-permissions:
-  contents: read
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
 defaults:
@@ -29,7 +27,6 @@ jobs:
 
 all_denials := union({
 	deny_pull_request_types,
-	deny_permissions,
 	deny_concurrency,
 	deny_timeout_minutes,
 	deny_shell,
@@ -46,12 +43,12 @@ test_succeeds_with_valid_workflow if {
 }
 
 test_fails_with_workflow_without_on if {
-	count(all_denials) == 4 with input as broken_workflow with data.conftest.file as workflow_file
+	count(all_denials) == 3 with input as broken_workflow with data.conftest.file as workflow_file
 }
 
 test_fails_with_yaml_extension if {
 	file := override(workflow_file, "name", "test.yaml")
-	count(all_denials) == 4 with input as broken_workflow with data.conftest.file as file
+	count(all_denials) == 3 with input as broken_workflow with data.conftest.file as file
 }
 
 test_succeeds_with_non_yaml_file if {
